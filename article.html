@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章阅读</title>
+  <link rel="stylesheet" href="./css/resest.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <link rel="stylesheet" href="./css/animate.css">
+  <link rel="stylesheet" href="./iconsfont/iconfont.css">
+  <style>
+    body {
+      background: #f7f4ff;
+    }
+
+    .article-page {
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      background: linear-gradient(135deg, #f7f4ff 0%, #efe7ff 100%);
+    }
+
+    .article-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .article-header {
+      padding: 24px 28px 0;
+    }
+
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #6e37d6;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    .article-back:hover {
+      transform: translateY(-2px);
+      background: #4e3091;
+    }
+
+    .article-hero {
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid #f0ebff;
+    }
+
+    .article-hero .meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #6b628b;
+    }
+
+    .article-hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1e1641;
+      margin-bottom: 6px;
+    }
+
+    .article-hero p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #5f5876;
+    }
+
+    .article-body {
+      padding: 28px;
+    }
+
+    .article-content {
+      color: #352d54;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .article-content h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: #1e1641;
+    }
+
+    .article-content p {
+      margin-bottom: 14px;
+    }
+
+    .article-footer {
+      padding: 0 28px 28px;
+      border-top: 1px solid #f0ebff;
+      margin-top: 20px;
+    }
+
+    .article-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .article-actions button,
+    .article-actions a {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #4e3091;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: auto;
+    }
+
+    .article-actions .primary {
+      background: transparent;
+      color: #6e37d6;
+      padding: 0;
+      font-size: 14px;
+      margin-left: auto;
+    }
+
+    .comment-box {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #faf8ff;
+      border: 1px solid #efe8ff;
+      max-height: 1000px;
+      opacity: 1;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .comment-box.is-hidden {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-top: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .comment-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1e1641;
+    }
+
+    .comment-box textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1px solid #e3dcff;
+      border-radius: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .comment-box button {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #6e37d6;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .comment-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comment-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #efe8ff;
+      font-size: 14px;
+      color: #4d4567;
+      line-height: 1.7;
+    }
+
+    .comment-item strong {
+      color: #1e1641;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .comment-delete {
+      border: 0;
+      background: transparent;
+      color: #c84b63;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="left">
+      <div class="logo">
+        <a href="./index.html" title="LuckBlog">LuckBlog</a>
+      </div>
+      <div class="title">LuckBlog</div>
+    </div>
+    <div class="right">
+      <span class="iconfont icon-taiyang"></span>
+      <button class="btn">Home</button>
+      <button class="btn">About</button>
+    </div>
+  </div>
+
+  <div class="article-page">
+    <div class="article-shell">
+      <div class="article-header">
+        <a class="article-back" href="./index.html">← 返回首页</a>
+      </div>
+      <div class="article-hero">
+        <div class="meta">
+          <span class="iconfont icon-calendar"> 2026年7月22日</span>
+          <span class="iconfont icon-clock"> 8 min read</span>
+        </div>
+        <h1 id="article-title">文章标题</h1>
+        <p id="article-desc">文章简介</p>
+      </div>
+      <div class="article-body">
+        <div class="article-content" id="article-content"></div>
+      </div>
+      <div class="article-footer">
+        <div class="article-actions">
+          <button type="button" id="likeBtn"><span class="iconfont icon-dianzan"></span> <span
+              class="like-text">点赞</span></button>
+          <button type="button" id="commentBtn"><span class="iconfont icon-pinglun"></span> 评论</button>
+          <a href="./index.html" class="primary">查看更多文章</a>
+        </div>
+        <div class="comment-box" id="commentBox">
+          <h3>评论区</h3>
+          <textarea id="commentInput" placeholder="写下你的想法..."></textarea>
+          <button type="button" id="submitCommentBtn">提交评论</button>
+          <div class="comment-list" id="commentList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/article.js"></script>
+</body>
+
+</html>

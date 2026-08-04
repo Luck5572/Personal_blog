@@ -1,0 +1,135 @@
+.main {
+  animation: mainBackgroundShift 12s ease-in-out infinite;
+}
+
+.main::before {
+  animation: mainGlowFloat 10s ease-in-out infinite;
+}
+
+.main::after {
+  animation: mainGlowFloat 12s ease-in-out infinite reverse;
+}
+
+.main .nav {
+  animation: navGradientShift 10s ease-in-out infinite;
+}
+
+.main .nav::before,
+.main .nav::after {
+  animation: navGlowMove 8s ease-in-out infinite;
+}
+
+.main .nav::after {
+  animation-delay: 2s;
+}
+
+.main .nav .hero-title .line-1 {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.1s;
+}
+
+.main .nav .hero-title .line-2 {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards, gradientLoop 5s ease-in-out infinite;
+  animation-delay: 0.25s, 0s;
+}
+
+.main .nav .hero-title .line-3 {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.main .nav .hero-title .option {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navGlowMove {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.08);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes gradientLoop {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes mainBackgroundShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%, 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%, 100% 50%;
+  }
+}
+
+@keyframes navGradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes mainGlowFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(20px, -15px, 0) scale(1.08);
+  }
+}
